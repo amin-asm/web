@@ -1,37 +1,55 @@
 
-// Las seis tarjetas avanzan de una en una solo en móvil.
-const serviciosPista = document.getElementById('servicios-pista');
-const serviciosTarjetas = [...serviciosPista.children];
+// Cada grupo conserva sus tarjetas y se convierte en carrusel a tamaño móvil.
 const serviciosMovil = matchMedia('(max-width:760px)');
 const serviciosReducido = matchMedia('(prefers-reduced-motion: reduce)');
-const serviciosPausa = document.getElementById('servicios-pausa');
-let serviciosEnVista = false;
-let serviciosPausado = false;
-let serviciosInteraccion = 0;
-serviciosPausa.parentElement.hidden = false;
-function moverServicio(sentido, animar = true) {
-  const actual = serviciosTarjetas.reduce((mejor, tarjeta, i) =>
-    Math.abs(tarjeta.offsetLeft-serviciosPista.scrollLeft) <
-    Math.abs(serviciosTarjetas[mejor].offsetLeft-serviciosPista.scrollLeft) ? i : mejor, 0);
-  const siguiente = (actual+sentido+serviciosTarjetas.length)%serviciosTarjetas.length;
-  const salto = Math.abs(siguiente-actual)>1;
-  serviciosPista.scrollTo({left:serviciosTarjetas[siguiente].offsetLeft,behavior:!animar||salto||serviciosReducido.matches?'instant':'smooth'});
+function iniciarCarrusel(pista, controles) {
+  const tarjetas = [...pista.children];
+  const [anterior, pausa, siguiente] = controles.children;
+  let visible = false;
+  let pausado = false;
+  let ultimaInteraccion = 0;
+  controles.hidden = false;
+  function mover(sentido, animar = true) {
+    const actual = tarjetas.reduce((mejor, tarjeta, i) =>
+      Math.abs(tarjeta.offsetLeft-pista.scrollLeft) <
+      Math.abs(tarjetas[mejor].offsetLeft-pista.scrollLeft) ? i : mejor, 0);
+    const destino = (actual+sentido+tarjetas.length)%tarjetas.length;
+    const salto = Math.abs(destino-actual)>1;
+    pista.scrollTo({left:tarjetas[destino].offsetLeft,behavior:!animar||salto||serviciosReducido.matches?'instant':'smooth'});
+  }
+  new IntersectionObserver(([entrada]) => {visible = entrada.isIntersecting;},{threshold:.6}).observe(pista);
+  pista.addEventListener('pointerdown', () => {ultimaInteraccion = Date.now();});
+  pausa.addEventListener('click', () => {
+    pausado = !pausado;
+    pausa.textContent = pausado ? 'Reanudar' : 'Pausar';
+  });
+  const actualizarPausa = () => {pausa.hidden = serviciosReducido.matches;};
+  actualizarPausa();
+  serviciosReducido.addEventListener('change', actualizarPausa);
+  anterior.addEventListener('click', () => mover(-1, false));
+  siguiente.addEventListener('click', () => mover(1, false));
+  setInterval(() => {
+    if (serviciosMovil.matches && visible && !pausado && !serviciosReducido.matches &&
+        !document.hidden && document.activeElement !== pista && !controles.contains(document.activeElement) &&
+        !pista.contains(document.activeElement) && Date.now()-ultimaInteraccion>7000) mover(1);
+  }, 5200);
 }
-new IntersectionObserver(([entrada]) => {serviciosEnVista = entrada.isIntersecting;},{threshold:.6}).observe(serviciosPista);
-serviciosPista.addEventListener('pointerdown', () => {serviciosInteraccion = Date.now();});
-serviciosPausa.addEventListener('click', () => {
-  serviciosPausado = !serviciosPausado;
-  serviciosPausa.textContent = serviciosPausado ? 'Reanudar' : 'Pausar';
+iniciarCarrusel(document.getElementById('servicios-pista'), document.querySelector('#servicios .servicios-controles'));
+document.querySelectorAll('[data-carrusel-movil]').forEach(pista => {
+  const controles = document.createElement('div');
+  controles.className = 'servicios-controles';
+  controles.setAttribute('role','group');
+  controles.setAttribute('aria-label',pista.getAttribute('aria-label'));
+  for (const [texto,nombre] of [['‹','Anterior'],['Pausar',null],['›','Siguiente']]) {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.textContent = texto;
+    if (nombre) boton.setAttribute('aria-label',nombre);
+    controles.append(boton);
+  }
+  pista.after(controles);
+  iniciarCarrusel(pista, controles);
 });
-serviciosPausa.hidden = serviciosReducido.matches;
-serviciosReducido.addEventListener('change', () => {serviciosPausa.hidden = serviciosReducido.matches;});
-document.getElementById('servicios-anterior').addEventListener('click', () => moverServicio(-1, false));
-document.getElementById('servicios-siguiente').addEventListener('click', () => moverServicio(1, false));
-setInterval(() => {
-  if (serviciosMovil.matches && serviciosEnVista && !serviciosPausado && !serviciosReducido.matches &&
-      !document.hidden && !serviciosPista.parentElement.contains(document.activeElement) &&
-      Date.now()-serviciosInteraccion>7000) moverServicio(1);
-}, 5200);
 
 // cabecera fija al hacer scroll + barra móvil
 const cab=document.getElementById('cabecera'),barra=document.getElementById('barra');

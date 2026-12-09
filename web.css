@@ -507,7 +507,20 @@ details p{color:var(--suave);padding:0 0 20px;font-size:16px}
   box-shadow:0 0 8px 3px #23d9ff,0 0 24px 6px #23d9ff88;
 }
 .servicios-controles{display:none}
+.perfil-web{width:min(100%,420px);margin-inline:auto}
+.perfil-linkedin{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;margin:18px auto 0;padding:9px 14px;border:1px solid var(--borde);border-radius:12px;background:var(--panel);color:var(--texto);font-weight:750;text-decoration:none}
+.perfil-linkedin span:first-child{display:grid;place-items:center;width:24px;height:24px;border-radius:4px;background:#0a66c2;color:white;font-weight:800}
+.perfil-linkedin:hover,.perfil-linkedin:focus-visible{border-color:var(--cian)}
 @media (max-width:760px){
+  main section:not(.portada):not(.franja){padding-block:52px}
+  .demos .pantalla-escena{padding-bottom:0}
+  .quien .perfil-web{max-width:290px}
+  .quien .envoltura>*{min-width:0}
+  .pasos,.valor{margin-top:24px}
+  .res-pasos{flex-direction:row;flex-wrap:wrap}
+  main [data-carrusel-movil]{display:flex;position:relative;min-width:0;width:100%;max-width:100%;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+  main [data-carrusel-movil]>*{flex:0 0 100%;min-width:0;scroll-snap-align:start;opacity:1;transform:none}
+  main [data-carrusel-movil]:focus-visible{outline:2px solid var(--cian);outline-offset:3px}
   .portada,.demos,.reservar{overflow-x:clip}
   .servicios .servicios-pista{display:flex;position:relative;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
   .servicios-pista .tarjeta{flex:0 0 100%;min-width:0;scroll-snap-align:start;opacity:1;transform:none}

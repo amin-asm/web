@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="media/cubo-180.png">
 <link rel="stylesheet" href="chat.css?v=2026120916">
 <link rel="stylesheet" href="fonts/fonts.css?v=202611301">
-<link rel="stylesheet" href="web.css?v=2026120919">
+<link rel="stylesheet" href="web.css?v=2026120920">
 </head>
 <body>
 <svg width="0" height="0" class="u-abs" aria-hidden="true"><defs>
@@ -131,20 +131,6 @@
  </div>
 </section>
 
-<!-- PROBLEMA -->
-<section>
- <div class="envoltura">
-  <span class="ceja">El problema</span>
-  <h2 class="aparece">Vuestro equipo trabaja mucho.<br><span class="cian">Pero no siempre en lo que importa.</span></h2>
-  <div class="tarjetas">
-   <div class="tarjeta aparece"><div class="ico"><svg><use href="#i-copiar"/></svg></div><h3>Copiar y pegar datos</h3><p>Del correo a la hoja de cálculo, de la hoja al programa de facturación, del programa a un informe. Horas a la semana que no aportan nada.</p></div>
-   <div class="tarjeta aparece"><div class="ico"><svg><use href="#i-chat"/></svg></div><h3>Contestar lo mismo una y otra vez</h3><p>Horarios, precios, estado de un pedido, una cita. Cada mensaje sin responder a tiempo es un cliente que se va a otro sitio.</p></div>
-   <div class="tarjeta aparece"><div class="ico"><svg><use href="#i-reloj"/></svg></div><h3>Perseguir tareas y avisos</h3><p>Recordatorios, seguimientos, documentos pendientes. Cuando todo depende de que alguien se acuerde, algo se acaba olvidando.</p></div>
-  </div>
-  <p class="cierre-problema aparece">No es que vuestro equipo lo haga mal. <b>Es que está haciendo a mano cosas que ya se pueden hacer solas.</b></p>
- </div>
-</section>
-
 <!-- SERVICIOS -->
 <section class="servicios" id="servicios">
  <div class="envoltura">
@@ -209,13 +195,13 @@
  <div class="envoltura">
   <span class="ceja">Método</span>
   <h2 class="aparece">De la primera llamada<br>a funcionar solo, en 4 pasos.</h2>
-  <div class="pasos">
+  <div class="pasos" data-carrusel-movil tabindex="0" role="region" aria-label="Pasos del método">
    <div class="paso-m aparece"><span class="num">1</span><h3>Descubrimiento</h3><p>Una llamada para entender cómo trabaja vuestra empresa y dónde se va el tiempo. Sin vender nada.</p><span class="tiempo">30 minutos · sin coste</span></div>
    <div class="paso-m aparece"><span class="num">2</span><h3>Análisis</h3><p>Medimos qué procesos os quitan horas y cuánto cuestan al año, con vuestros propios números.</p><span class="tiempo">Sin coste</span></div>
    <div class="paso-m aparece"><span class="num">3</span><h3>Propuesta con demo</h3><p>Os entregamos el informe, una demo funcionando y el presupuesto con el retorno calculado.</p><span class="tiempo">En 2-3 días</span></div>
    <div class="paso-m aparece"><span class="num">4</span><h3>Implantación y soporte</h3><p>Lo ponemos en marcha y lo vigilamos. Si algo falla a las 3 de la mañana, es problema nuestro.</p><span class="tiempo">Con 90 días de garantía</span></div>
   </div>
-  <div class="valor">
+  <div class="valor" data-carrusel-movil tabindex="0" role="region" aria-label="Precios y mantenimiento">
    <div class="caja destacada aparece"><h3>No cobramos por horas.</h3><p>Cobramos según lo que la automatización os ahorra. Si los números no salen a vuestro favor, os lo decimos y no seguimos: no vamos a venderos algo que no compensa.</p></div>
    <div class="caja aparece"><h3>Una cuota que lo cubre todo</h3><p>Un pago inicial por la implantación y una cuota mensual que incluye:</p>
     <ul><li><svg><use href="#i-ok"/></svg>Alojamiento, vigilancia y consumo de IA</li><li><svg><use href="#i-ok"/></svg>Arreglar cualquier fallo, sin coste</li><li><svg><use href="#i-ok"/></svg>Cambios pequeños: horarios, textos, datos</li></ul></div>
@@ -226,13 +212,16 @@
 <!-- QUIÉN -->
 <section class="quien" id="quien">
  <div class="envoltura">
-  <div class="foto aparece"><img src="media/amin.jpg" alt="Amine Tibichte, fundador de InfinitumTech As" width="900" height="900" loading="lazy"><div class="firma"><b>Amine Tibichte</b><span>Fundador · InfinitumTech As</span></div></div>
+  <div class="perfil-web aparece">
+   <div class="foto"><img src="media/amin.jpg" alt="Amine Tibichte, fundador de InfinitumTech As" width="900" height="900" loading="lazy"><div class="firma"><b>Amine Tibichte</b><span>Fundador · InfinitumTech As</span></div></div>
+   <a class="perfil-linkedin" href="https://www.linkedin.com/in/amine-tibichte/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span> Amine Tibichte en LinkedIn <span aria-hidden="true">↗</span></a>
+  </div>
   <div>
    <span class="ceja">Quién está detrás</span>
    <h2 class="aparece">Una persona que responde.<br><span class="cian">No un call center.</span></h2>
    <p class="aparece">Detrás de InfinitumTech As está <b>Amine Tibichte</b>. Antes de dedicarse a esto trabajó atendiendo clientes en primera línea, así que sabe lo que es que suene el teléfono justo cuando no se puede coger.</p>
    <p class="aparece">Por eso no vendemos tecnología: <b>retiramos del día a día el trabajo que ya sabéis que sobra</b>, y nos quedamos a vuestro lado para que siga funcionando.</p>
-   <div class="promesas">
+   <div class="promesas" data-carrusel-movil tabindex="0" role="region" aria-label="Compromisos de servicio">
     <div class="aparece"><svg><use href="#i-escudo"/></svg>Lo ves funcionando antes de implantarlo. Si no os convence, no se implanta.</div>
     <div class="aparece"><svg><use href="#i-escudo"/></svg>Si en vuestro caso no compensa, os lo decimos en la primera llamada.</div>
     <div class="aparece"><svg><use href="#i-escudo"/></svg>Hablaréis siempre con la misma persona, que conoce vuestro negocio.</div>
@@ -248,7 +237,7 @@
  <div class="envoltura">
   <span class="ceja">Herramientas gratis</span>
   <h2 class="aparece">Calculad vosotros mismos<br>lo que estáis perdiendo.</h2>
-  <div class="herr">
+  <div class="herr" data-carrusel-movil tabindex="0" role="region" aria-label="Herramientas gratuitas">
    <a href="https://www.aminautomation.com/herramientas/calculadora-precios/" class="aparece"><span class="ico"><svg><use href="#i-calc"/></svg></span><div><b>Calculadora de precios</b><span>Cuánto cuesta automatizar vuestro caso, en un minuto</span></div></a>
    <a href="https://www.aminautomation.com/herramientas/" class="aparece"><span class="ico"><svg><use href="#i-herr"/></svg></span><div><b>Más herramientas gratuitas</b><span>Calculadoras de tiempo y dinero perdido en tareas manuales</span></div></a>
   </div>
@@ -327,7 +316,7 @@
  <a href="https://wa.me/34632107669?text=Hola%2C%20vengo%20de%20la%20web." target="_blank" rel="noopener" class="btn wa" aria-label="WhatsApp"><svg width="24" height="24"><use href="#i-wa"/></svg></a>
 </div>
 
-<script src="web.js?v=2026120919" defer></script>
+<script src="web.js?v=2026120920" defer></script>
 <script src="chat.js?v=202612092" defer></script>
 </body>
 </html>
