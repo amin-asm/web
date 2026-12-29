@@ -178,7 +178,7 @@ D[9]={titulo:'The badges',sala:'Front desk',abre:'Go to the front desk',nuevo:()
  lee:()=>['b1','b2','b3'].map(texto).join('')}}
 
 // ---------- Final · The Accusation
-{const K={1:'Your prize money leaves the prize fund',2:'Two of June’s decisions are switched',3:'A message is recorded, to be sent later',4:'June is killed while her show plays on its own',5:'You see her, and you call for help',6:'Your call is cut out and laid over midnight'};
+{const K={1:'Your prize money leaves the prize fund',2:'Two of June’s decisions are switched',3:'A message is recorded, to be sent later',4:'June is killed while her show plays on its own',5:'You see June, and you call for help',6:'Your call is cut out and laid over midnight'};
 S.C.i10a=sh('i10_a','Then say it. Who killed June Mercer? Why? And how did your call end up at midnight?');
 S.C.i10k=sh('i10_k','The lock company finally sent its records. Key numbers. No names. Three jobs had to be done that night. If one key did all three, we have one person, and no accomplice.');
 S.C.i10l=sh('i10_l','Key thirty-three. It rang the bank, it recorded the alibi, and it cut your call. One hand did all of it.');

@@ -178,7 +178,7 @@ D[9]={titulo:'Los pases',sala:'Recepción',abre:'Ir a recepción',nuevo:()=>({o:
  lee:()=>['b1','b2','b3'].map(texto).join('')}}
 
 // ---------- Final · The Accusation
-{const K={1:'Vuestro dinero sale del fondo de premios',2:'Se cambian dos decisiones de June',3:'Se graba un mensaje para enviarlo después',4:'Matan a June mientras su programa suena solo',5:'La veis y pedís ayuda',6:'Cortan vuestra llamada y la pegan en la medianoche'};
+{const K={1:'Vuestro dinero sale del fondo de premios',2:'Se cambian dos decisiones de June',3:'Se graba un mensaje para enviarlo después',4:'Matan a June mientras su programa suena solo',5:'Veis a June y pedís ayuda',6:'Cortan vuestra llamada y la pegan en la medianoche'};
 S.C.i10a=sh('i10_a','Pues decidlo. ¿Quién mató a June Mercer? ¿Por qué? ¿Y cómo acabó vuestra llamada en la medianoche?');
 S.C.i10k=sh('i10_k','La empresa de cerraduras por fin ha mandado sus registros. Números de llave. Sin nombres. Esa noche hubo que hacer tres trabajos. Si una sola llave hizo los tres, tenemos a una persona, y ningún cómplice.');
 S.C.i10l=sh('i10_l','La llave treinta y tres. Llamó al banco, grabó la coartada y cortó vuestra llamada. Una sola mano lo hizo todo.');
