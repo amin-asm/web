@@ -107,7 +107,7 @@ function borra(b){if(b.dataset.s){localStorage.removeItem(K);location.reload()}e
 // --- Lo que está vivo: lluvia, faro, brillos, agujas, bobinas, pilotos
 const vc=$('#vivo'),g=vc.getContext('2d');let W=0,A=0;const mide=()=>{const d=Math.min(3,devicePixelRatio||1);W=vc.width=vc.clientWidth*d;A=vc.height=vc.clientHeight*d;mideOndas()};addEventListener('resize',mide);
 const gotas=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),v:.5+Math.random()})),perlas=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.9,v:Math.random()<.3?.03+Math.random()*.09:0}));
-const imgC=new Image();imgC.src='fotos/cintas.jpg';let giro=0,ag=[-46,-46],antes=0,rayo=8,niv=0;
+const imgC=new Image();imgC.src='../fotos/cintas.jpg';let giro=0,ag=[-46,-46],antes=0,rayo=8,niv=0;
 const PX=941,PY=1672,BOB=[[256,217,193],[689,219,191],[260,1226,191],[687,1226,191]],BOT=[[357,1010],[440,1002],[522,994],[604,986],[687,978],[769,971],[365,1098],[450,1090],[535,1083],[619,1075],[704,1068],[787,1062]];
 const llueve=(dt,t)=>g=>{const f=.35+Vida.A.lluvia*1.6;g.strokeStyle='#a9c8ff';g.lineWidth=1.3;gotas.forEach((d,i)=>{if(i>gotas.length*Math.min(1,f))return;d.y+=dt*d.v*1.5;if(d.y>1.1){d.y=-.1;d.x=Math.random()}g.globalAlpha=(.1+.16*d.v)*Math.min(1,f);g.beginPath();const x=78+d.x*830,y=312+d.y*566;g.moveTo(x,y);g.lineTo(x-4,y+22*d.v+8);g.stroke()});
  for(const p of perlas){if(p.v&&Math.sin(t*1.7+p.x*40)>-.2)p.y+=p.v*dt;if(p.y>1.02){p.y=0;p.x=Math.random()}const x=78+p.x*790,y=312+p.y*566;g.globalAlpha=.1;if(p.v){g.fillStyle='#a8c6ee';g.globalAlpha=.09;g.fillRect(x-p.r*.6,y-60,p.r*1.2,60);g.globalAlpha=.26}g.fillStyle='#c9dcf8';g.beginPath();g.ellipse(x,y,p.r*.95,p.r*1.35,0,0,7);g.fill()}g.globalAlpha=1};
