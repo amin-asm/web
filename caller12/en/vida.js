@@ -1,5 +1,5 @@
 // Todo lo que se mueve en la vida real se mueve aquí, y se puede tocar. Coordenadas en píxeles de la foto (941×1672).
-const Vida=(()=>{const im={};for(const n of['cabina','muelle','receptor'])(im[n]=new Image()).src=`../fotos/${n}.jpg`;
+const Vida=(()=>{const im={};for(const n of['cabina','muelle','receptor'])(im[n]=new Image()).src=`fotos/${n}.jpg`;
 const A=Object.assign({lluvia:.35,musica:.6,lampara:1,faro:.5,tono:.6,luz:true,farol:true},E.amb);const sv=()=>{E.amb=A;guarda()};
 let luz=1,faro=0,fa=0,disco=0,vel=0,suenaD=false,giraD=true,mic=0,vmic=0,fondo,susto=0,figura=0,rayoT=0,casas=[1,1,1],ferry=0,espera=9,ondaB=[];
 const MANDOS=[['lluvia','Rain',33,1091,10],['musica','Record volume',79,1081,10],['lampara','Desk lamp',123,1071,10],['faro','Lighthouse speed',167,1062,10],['tono','Tone',209,1057,6]];
